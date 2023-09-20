@@ -10,7 +10,7 @@ Next, create a file `mirror.sh` (e.g. at `/home/ubuntu/minio/mirror.sh`), make i
 #! /bin/bash
 source /home/ubuntu/.API_KEY
 EXCLUDE_STRING=$(curl -s -H "X-AUTH-HEADER: ${API_KEY}" -X GET "FTS3-CLIENT-IP-PORT/transfers?unfinished_only=true&output_for_minio_exclude=true")
-/home/ubuntu/minio/mc mirror --quiet --remove --overwrite ${EXCLUDE_STRING} ALIAS-SOURCE/STRATUM_0_BUCKET_NAME ALIAS_TARGET/STRATUM_1_BUCKET_NAME
+/home/ubuntu/minio/mc mirror --quiet --remove --overwrite --exclude ${EXCLUDE_STRING} ALIAS-SOURCE/STRATUM_0_BUCKET_NAME ALIAS_TARGET/STRATUM_1_BUCKET_NAME
 ```
 Switch `FTS3-CLIENT-IP-PORT` with the ip and port where your FTS3-Client runs. The `mirror.sh` file now asks the FTS3-Client
 for unfinished jobs it should exclude when mirroring, which makes sure that only finished jobs are mirrored to the Stratum 1 bucket.
